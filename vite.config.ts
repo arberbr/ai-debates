@@ -29,12 +29,17 @@ export default defineConfig({
     target: "esnext",
     minify: "esbuild",
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-          router: ["@tanstack/react-router"],
-          ui: ["@radix-ui/react-label", "@radix-ui/react-select", "@radix-ui/react-slot"],
+        codeSplitting: {
+          groups: [
+            { name: "vendor", test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/ },
+            { name: "router", test: /[\\/]node_modules[\\/]@tanstack[\\/]react-router[\\/]/ },
+            {
+              name: "ui",
+              test: /[\\/]node_modules[\\/]@radix-ui[\\/]react-(label|select|slot)[\\/]/,
+            },
+          ],
         },
       },
     },

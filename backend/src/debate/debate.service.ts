@@ -13,7 +13,7 @@ import {
   Conclusions,
   UsageData,
 } from './interfaces/debate.interface';
-import { cleanString } from 'src/common/utils';
+import { cleanString } from '../common/utils';
 import { UsageData as OpenRouterUsageData } from '../common/openrouter.service';
 import { DEBATE_CONFIG } from '../common/config';
 import { DebaterAgent } from './agents/debater-agent';
